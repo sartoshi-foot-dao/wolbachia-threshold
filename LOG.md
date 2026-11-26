@@ -2,6 +2,14 @@
 
 Newest first. Each entry: problem, rival answers, decisive test, result, what it rules out. Earlier work (before this repository existed) is summarised from the blog post's changelog; the scripts are in `check/`.
 
+## 2026-11-25 — Step 3, cost-type experiment: moving the cost past larval crowding removes the discount
+
+- **Problem.** Step 2 confirmed the −2 to −5 point shift under container crowding. Does the discount depend specifically on paying the cost *before* larval competition inside containers (`egg`), rather than after crowding (`emergence`) or through adult survival (`adult-female`, `adult-both`)?
+- **Rivals.** (a) Pre-crowding egg reduction creates the entire spatial discount because only smaller clutches relax within-container crowding. (b) Any spatial patchiness with equivalent lifetime cost produces the same discount regardless of life stage.
+- **Test.** [`experiments/2026-11-25-cost-type-test/`](experiments/2026-11-25-cost-type-test/): 4 cost modes (`egg`, `emergence`, `adult-female`, `adult-both`) × 2 layouts (`nearest`, `scattered`) × 3 costs (`10, 25, 40%`) × 17 starting shares × 50 seeds = 20,400 runs (`MAXDAYS=1500`). `adult-female` solves exact lifetime clutch survival (`s_i = 0.89108 / 0.87420 / 0.85099`). Verified independently by `recheck.mjs` (`abs_err < 2e-15`).
+- **Result.** At 25% face cost (`nearest`): `egg` −3.93 [−4.18, −3.67], `emergence` +2.05 [+1.69, +2.39] (`egg - emergence = −5.98` pts), `adult-female` −3.40 [−3.78, −3.03], `adult-both` +1.73 [+1.40, +2.05]. On `scattered` controls at 25%: `egg` −0.20, `emergence` +2.04, `adult-female` −1.76, `adult-both` +2.46—making the true spatial shift (`nearest - scattered`) **−3.73 pts** for `egg`, **+0.01 pts** for `emergence`, **−1.64 pts** for `adult-female`, and **−0.73 pts** for `adult-both`. At 10%/40% (`nearest`): `egg` −3.94/−1.48 vs `emergence` −2.69/+9.35.
+- **Rules out.** (b) as the sole explanation: moving fecundity loss to emergence annihilates the spatial crowding discount (+0.01 pts at 25%). Partially qualifies `adult-female`: even without day-1 egg cuts, shorter infected-female lifespans still lower local cumulative brood density over a 10-day larval window (−1.64 pts spatial shift at 25%). Shortening infected males (`adult-both`) raises the threshold by +5.13 pts (25%) and +9.76 pts (40%) via fewer incompatible matings. Closes issue #3.
+
 ## 2026-11-17 — Open-sourced
 
 zi: "yes, open source it". The repository is public again, with the MIT licence it already had. Before the switch, the files and issue comments were scanned for credentials, machine addresses, email addresses and personal paths; none were found. Charter section 9 (code and data openness) is settled by this. The blog post and idea page link here again.
